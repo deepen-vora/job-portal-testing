@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepPortal | Job & Interview Preparation</title>
+    <meta name="description"
+        content="Ultimate platform for job searching and interview preparation. DSA sheets, Aptitude notes, and Company hiring tracks.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🚀</span>
+                <span class="logo-text">PrepPortal</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#jobs" class="nav-link" data-section="jobs">Job Portal</a></li>
+                <li><a href="#prep" class="nav-link" data-section="prep">Preparation</a></li>
+                <li><a href="#companies" class="nav-link" data-section="companies">Company Tracks</a></li>
+                <li><a href="#dsa" class="nav-link" data-section="dsa">DSA Sheet</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="btn btn-secondary" style="margin-right: 12px; padding: 10px;"
+                    aria-label="Toggle Theme">🌓</button>
+                <button class="btn btn-primary">Sign In</button>
+            </div>
+            <button class="mobile-toggle" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- Sections will be rendered here dynamically or toggled -->
+
+        <!-- Home Section -->
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Elevate Your Career <br><span class="gradient-text">Beyond Boundaries</span>
+                    </h1>
+                    <p class="hero-subtitle">The all-in-one platform to find your dream job and master the skills to
+                        crack every interview.</p>
+                    <div class="hero-cta">
+                        <button class="btn btn-lg btn-primary" onclick="showSection('jobs')">Explore Jobs</button>
+                        <button class="btn btn-lg btn-secondary" onclick="showSection('prep')">Start Prep</button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">500+</span>
+                            <span class="stat-label">Active Jobs</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-value">200+</span>
+                            <span class="stat-label">DSA Topics</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-value">50+</span>
+                            <span class="stat-label">Companies</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card" onclick="showSection('jobs')">
+                    <div class="feature-icon">💼</div>
+                    <h3>Job Portal</h3>
+                    <p>Curated job listings from top tech companies and startups worldwide.</p>
+                </div>
+                <div class="feature-card" onclick="showSection('prep')">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Preparation</h3>
+                    <p>Master Aptitude, Technical, and HR rounds with our expert notes and practice problems.</p>
+                </div>
+                <div class="feature-card" onclick="showSection('companies')">
+                    <div class="feature-icon">🏢</div>
+                    <h3>Company Tracks</h3>
+                    <p>Inside look at hiring patterns, syllabus, and eligibility for top firms.</p>
+                </div>
+                <div class="feature-card" onclick="showSection('dsa')">
+                    <div class="feature-icon">💻</div>
+                    <h3>DSA Sheet</h3>
+                    <p>Topic-wise curated problem sheets to ace your coding interviews.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Job Portal Section -->
+        <section id="jobs" class="page-section">
+            <header class="section-header">
+                <h2>Job <span class="gradient-text">Portal</span></h2>
+                <div class="search-filter-bar">
+                    <input type="text" id="job-search" placeholder="Search for roles, companies...">
+                    <select id="job-type-filter">
+                        <option value="all">All Types</option>
+                        <option value="full-time">Full-time</option>
+                        <option value="internship">Internship</option>
+                        <option value="remote">Remote</option>
+                    </select>
+                </div>
+            </header>
+            <div id="job-listings" class="card-grid">
+                <!-- Job cards injected here -->
+            </div>
+        </section>
+
+        <!-- Preparation Section -->
+        <section id="prep" class="page-section">
+            <header class="section-header">
+                <h2>Interview <span class="gradient-text">Preparation</span></h2>
+            </header>
+            <div class="prep-categories">
+                <div class="prep-tab active" data-category="aptitude">Aptitude</div>
+                <div class="prep-tab" data-category="technical">Technical</div>
+                <div class="prep-tab" data-category="hr">HR Round</div>
+            </div>
+            <div id="prep-content" class="prep-grid">
+                <!-- Prep content injected here -->
+            </div>
+        </section>
+
+        <!-- Company Tracks Section -->
+        <section id="companies" class="page-section">
+            <header class="section-header">
+                <h2>Hiring <span class="gradient-text">Processes</span></h2>
+                <p>Understand how top companies hire.</p>
+            </header>
+            <div id="company-grid" class="card-grid">
+                <!-- Company cards injected here -->
+            </div>
+        </section>
+
+        <!-- DSA Sheet Section -->
+        <section id="dsa" class="page-section">
+            <header class="section-header">
+                <h2>DSA <span class="gradient-text">Mastery Sheet</span></h2>
+                <div class="progress-container">
+                    <div class="progress-label">Your Progress: <span id="dsa-progress-text">0/450 Solved</span></div>
+                    <div class="progress-bar-bg">
+                        <div id="dsa-progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </header>
+            <div class="dsa-topics" id="dsa-topics-list">
+                <!-- DSA topics injected here -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">PrepPortal</div>
+            <p>&copy; 2026 PrepPortal. Designed for Excellence.</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
